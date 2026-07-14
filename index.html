@@ -2,8 +2,19 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>超音波探傷 計算ツール</title>
+
+<!-- PWA: ホーム画面に追加してアプリのように使うための設定 -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101a26">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UT計算">
+
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
 
@@ -524,5 +535,12 @@ document.getElementById('reset2').addEventListener('click', ()=>{
 calc();
 </script>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{ /* SW未対応環境は無視 */ });
+  });
+}
+</script>
 </body>
 </html>
